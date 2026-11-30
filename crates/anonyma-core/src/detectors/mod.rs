@@ -115,8 +115,16 @@ impl Detector for BuiltinDetector {
     }
 
     fn detect(&self, text: &str) -> Vec<Match> {
-        // Alone, only national-id's twenty formats pay for an index of the text.
-        self.detect_in(&TextIndex::new(text, self.category == Category::NationalId))
+        // Fullwidth forms are read as ASCII (src/width.rs). Alone, only
+        // national-id's twenty formats pay for an index of the text.
+        let folded = crate::width::Folded::new(text);
+        self.detect_in(&TextIndex::new(
+            folded.text(),
+            self.category == Category::NationalId,
+        ))
+        .into_iter()
+        .map(|m| folded.restore(m))
+        .collect()
     }
 
     fn as_builtin(&self) -> Option<&BuiltinDetector> {

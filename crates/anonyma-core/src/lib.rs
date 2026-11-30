@@ -44,6 +44,7 @@ mod splice;
 pub mod strategy;
 pub mod validators;
 pub mod vault;
+mod width;
 
 pub use category::{Category, Support};
 pub use detectors::{BuiltinDetector, Detector, Match};

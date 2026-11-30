@@ -229,7 +229,11 @@ impl Pipeline {
 
     /// Detect, filter and resolve: the spans a transform would replace, in
     /// document order.
-    pub fn scan(&self, text: &str) -> Vec<Span> {
+    pub fn scan(&self, original: &str) -> Vec<Span> {
+        // Every detector reads the text with fullwidth forms folded to ASCII
+        // (src/width.rs); the spans are reported at the offsets of `original`.
+        let folded = crate::width::Folded::new(original);
+        let text = folded.text();
         let mut candidates = Vec::new();
         for (index, source) in self.sources.iter().enumerate() {
             for (start, end, confidence) in (source.scan)(text) {
@@ -250,8 +254,8 @@ impl Pipeline {
             .map(|(c, residual)| Span {
                 category: self.sources[c.detector].category,
                 detector: self.sources[c.detector].id,
-                start: c.start,
-                end: c.end,
+                start: folded.original(c.start),
+                end: folded.original(c.end),
                 confidence: c.confidence,
                 residual,
             })

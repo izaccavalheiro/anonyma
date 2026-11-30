@@ -3802,6 +3802,90 @@
       }
     },
     {
+      "id": "detect.email.fullwidth",
+      "description": "fullwidth forms are read as ASCII: the value is reported in ASCII, at the offsets of the original",
+      "op": "detect",
+      "requires": ["detect:email"],
+      "input": {
+        "text": "Mail ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ now",
+        "categories": ["email"]
+      },
+      "expected": {
+        "matches": [
+          {
+            "category": "email",
+            "value": "alice@example.com",
+            "start": 5,
+            "end": 22,
+            "confidence": 0.99
+          }
+        ]
+      }
+    },
+    {
+      "id": "detect.credit-card.fullwidth",
+      "description": "a test Visa number in fullwidth digits",
+      "op": "detect",
+      "requires": ["detect:credit-card"],
+      "input": {
+        "text": "Card ４１１１ １１１１ １１１１ １１１１ ok",
+        "categories": ["credit-card"]
+      },
+      "expected": {
+        "matches": [
+          {
+            "category": "credit-card",
+            "value": "4111 1111 1111 1111",
+            "start": 5,
+            "end": 24,
+            "confidence": 0.97
+          }
+        ]
+      }
+    },
+    {
+      "id": "detect.phone.fullwidth",
+      "description": "fullwidth plus sign, digits and hyphens after Japanese text",
+      "op": "detect",
+      "requires": ["detect:phone"],
+      "input": {
+        "text": "電話 ＋１ ５５５－０１０－０１９９",
+        "categories": ["phone"]
+      },
+      "expected": {
+        "matches": [
+          {
+            "category": "phone",
+            "value": "+1 555-010-0199",
+            "start": 3,
+            "end": 18,
+            "confidence": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "detect.ssn.ideographic-space",
+      "description": "fullwidth digits after an ideographic space (U+3000)",
+      "op": "detect",
+      "requires": ["detect:ssn"],
+      "input": {
+        "text": "SSN\u3000１２３－４５－６７８９ on file",
+        "categories": ["ssn"]
+      },
+      "expected": {
+        "matches": [
+          {
+            "category": "ssn",
+            "value": "123-45-6789",
+            "start": 4,
+            "end": 15,
+            "confidence": 0.95
+          }
+        ]
+      }
+    },
+    {
       "id": "scan.email-precise",
       "description": "the precise e-mail detector: file names and the Git remote account are not addresses",
       "op": "scan",
@@ -4504,6 +4588,38 @@
       }
     },
     {
+      "id": "scan.fullwidth",
+      "description": "the precise detectors read fullwidth forms as ASCII; a span covers the original characters",
+      "op": "scan",
+      "requires": ["scan", "scan:email", "scan:ipv4"],
+      "input": {
+        "text": "連絡先 alice＠example.co.jp、ホスト １９２．０．２．１０",
+        "categories": ["email", "ipv4"]
+      },
+      "expected": {
+        "spans": [
+          {
+            "category": "email",
+            "detector": "email",
+            "value": "alice＠example.co.jp",
+            "start": 4,
+            "end": 23,
+            "confidence": 0.99,
+            "residual": false
+          },
+          {
+            "category": "ipv4",
+            "detector": "ipv4",
+            "value": "１９２．０．２．１０",
+            "start": 28,
+            "end": 38,
+            "confidence": 0.95,
+            "residual": false
+          }
+        ]
+      }
+    },
+    {
       "id": "tokenize.single",
       "description": "one value, bracket token",
       "op": "tokenize",
@@ -4549,6 +4665,20 @@
           ["[EMAIL_0001]", "alice@example.com"],
           ["[IPV4_0001]", "192.0.2.10"]
         ]
+      }
+    },
+    {
+      "id": "tokenize.fullwidth",
+      "description": "a fullwidth value is tokenized, and mapped to its ASCII form",
+      "op": "tokenize",
+      "requires": ["tokenize", "detect:email"],
+      "input": {
+        "text": "Contact ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ",
+        "categories": ["email"]
+      },
+      "expected": {
+        "text": "Contact [EMAIL_0001]",
+        "mapping": [["[EMAIL_0001]", "alice@example.com"]]
       }
     },
     {
@@ -4995,6 +5125,32 @@
       },
       "expected": {
         "text": "Card ************1111, mail [EMAIL] from [IP]"
+      }
+    },
+    {
+      "id": "anonymize.fullwidth",
+      "description": "fullwidth values are replaced whole",
+      "op": "anonymize",
+      "requires": ["anonymize", "strategy:redact", "detect:email", "detect:credit-card"],
+      "input": {
+        "text": "Mail ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ, card ４１１１ １１１１ １１１１ １１１１",
+        "rules": [
+          {
+            "category": "email",
+            "strategy": {
+              "strategy": "redact"
+            }
+          },
+          {
+            "category": "credit-card",
+            "strategy": {
+              "strategy": "redact"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "text": "Mail [REDACTED], card [REDACTED]"
       }
     },
     {

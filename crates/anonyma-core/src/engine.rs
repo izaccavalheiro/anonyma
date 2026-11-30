@@ -263,12 +263,19 @@ impl AnonymaEngine {
 
     /// Every value found, without overlaps, in document order.
     pub fn detect(&self, text: &str) -> Vec<Match> {
-        // One index of the text, built on first use, for every built-in detector.
-        let index = crate::anchored::TextIndex::new(text, self.index);
+        // The built-in detectors read the text with fullwidth forms folded to
+        // ASCII (src/width.rs), through one index built on first use.
+        let folded = crate::width::Folded::new(text);
+        let index = crate::anchored::TextIndex::new(folded.text(), self.index);
         let mut raw = Vec::new();
         for detector in &self.detectors {
             match detector.as_builtin() {
-                Some(builtin) => raw.extend(builtin.detect_in(&index)),
+                Some(builtin) => raw.extend(
+                    builtin
+                        .detect_in(&index)
+                        .into_iter()
+                        .map(|m| folded.restore(m)),
+                ),
                 None => raw.extend(detector.detect(text)),
             }
         }
