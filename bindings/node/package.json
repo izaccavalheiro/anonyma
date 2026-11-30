@@ -1,6 +1,6 @@
 {
   "name": "anonyma-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "anonyma's detection and anonymization on its Rust core: an engine built once, batches on every core, the results anonyma returns. Prebuilt for Linux, macOS and Windows.",
   "license": "MIT",
   "repository": {
@@ -40,11 +40,11 @@
     "test": "node --test test/engine.test.mjs"
   },
   "optionalDependencies": {
-    "anonyma-native-darwin-arm64": "0.1.0",
-    "anonyma-native-darwin-x64": "0.1.0",
-    "anonyma-native-linux-arm64-gnu": "0.1.0",
-    "anonyma-native-linux-x64-gnu": "0.1.0",
-    "anonyma-native-win32-x64-msvc": "0.1.0"
+    "anonyma-native-darwin-arm64": "0.1.1",
+    "anonyma-native-darwin-x64": "0.1.1",
+    "anonyma-native-linux-arm64-gnu": "0.1.1",
+    "anonyma-native-linux-x64-gnu": "0.1.1",
+    "anonyma-native-win32-x64-msvc": "0.1.1"
   },
   "engines": {
     "node": ">=18"

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.3] — 2026-11-30
+
+A security fix: personal data written in fullwidth characters is detected.
+
 ### Security
 
 - **Fullwidth characters no longer hide personal data from the detectors.** Text written with
@@ -952,7 +956,8 @@ All types are zero-cost, type-only exports (stripped by `tsc`; no runtime overhe
 - **Prettier** code formatting.
 - **MIT License**.
 
-[Unreleased]: https://github.com/izaccavalheiro/anonyma/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/izaccavalheiro/anonyma/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/izaccavalheiro/anonyma/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/izaccavalheiro/anonyma/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/izaccavalheiro/anonyma/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/izaccavalheiro/anonyma/compare/v1.4.0...v1.5.0

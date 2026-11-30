@@ -7,6 +7,10 @@ change its API.
 
 ## [Unreleased]
 
+## [0.1.0a9] — 2026-11-30
+
+A security fix: personal data written in fullwidth characters is detected.
+
 ### Security
 
 - **Fullwidth characters no longer hide personal data from the detectors.** Text written with
