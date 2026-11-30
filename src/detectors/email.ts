@@ -4,6 +4,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * RFC 5321 / RFC 5322 inspired email pattern.
@@ -40,6 +41,7 @@ const EMAIL_AGGRESSIVE_PATTERN =
  * ```
  */
 export function detectEmail(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(EMAIL_PATTERN.source, "g");
   let match: RegExpExecArray | null;
@@ -78,6 +80,7 @@ export function detectEmail(text: string): PiiMatch[] {
  * ```
  */
 export function detectEmailAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const standard = detectEmail(text);
   const standardRanges = standard.map((m) => [m.start, m.end] as [number, number]);
 

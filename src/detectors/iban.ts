@@ -8,6 +8,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches potential IBAN strings (basic format, optional space grouping).
@@ -59,6 +60,7 @@ function isValidIban(iban: string): boolean {
  * ```
  */
 export function detectIban(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(IBAN_PATTERN.source, "g");
   let match: RegExpExecArray | null;

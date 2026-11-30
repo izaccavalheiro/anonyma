@@ -9,7 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No change to the library: documentation and the site.
+### Security
+
+- **Fullwidth characters no longer hide personal data from the detectors.** Text written with
+  fullwidth forms (U+FF01–U+FF5E), such as `alice＠example.com` or `４１１１ １１１１ １１１１ １１１１`,
+  and with the ideographic space (U+3000) passed through every built-in detector unredacted,
+  although it reads as ASCII to people and to language models. The built-in detectors, the 1.x
+  functions and the span detectors of `anonyma/engine` alike, now fold these characters to ASCII
+  before matching. Each folds to one ASCII character, so offsets are unchanged and only the
+  detected span is replaced. The `value` that `detect()` and the 1.x functions report is the ASCII
+  form, and the strategies receive it; the replacers of `anonyma/engine` receive the original
+  characters, so a restored token gives back the text as it was. Custom patterns and custom
+  detectors still read the text as it is. Reported by Vishal Suwalka (vsuwalka01).
 
 ### Added
 

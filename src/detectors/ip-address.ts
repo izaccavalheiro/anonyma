@@ -4,6 +4,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches standard dotted-decimal IPv4 addresses with optional CIDR suffix.
@@ -37,6 +38,7 @@ const IPV6_PATTERN =
  * ```
  */
 export function detectIpv4(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(IPV4_PATTERN.source, "g");
   let match: RegExpExecArray | null;
@@ -69,6 +71,7 @@ export function detectIpv4(text: string): PiiMatch[] {
  * ```
  */
 export function detectIpv6(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(IPV6_PATTERN.source, "g");
   let match: RegExpExecArray | null;

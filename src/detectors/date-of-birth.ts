@@ -10,6 +10,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /** @internal */
 const MONTH_NAMES =
@@ -74,6 +75,7 @@ function collect(text: string, source: string, confidence: number): PiiMatch[] {
  * ```
  */
 export function detectDateOfBirth(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const seen = new Set<number>();
   const all: PiiMatch[] = [];
 

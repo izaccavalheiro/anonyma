@@ -14,6 +14,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Twitter/X handle: @ + 1-15 word chars (letters, digits, underscores).
@@ -60,6 +61,7 @@ const DISCORD_CONTEXT_RE = /\b(?:discord(?:\s+(?:id|user|server|guild))?|user\s+
  * @returns An array of {@link PiiMatch} objects with `category: "social-media"`.
  */
 export function detectSocialMedia(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

@@ -15,6 +15,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * US-style street address: optional apt/suite, followed by city+state+zip or just zip context.
@@ -109,6 +110,7 @@ const ADDRESS_CONTEXT_PATTERN =
  * @returns An array of {@link PiiMatch} objects with `category: "address"`.
  */
 export function detectAddress(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

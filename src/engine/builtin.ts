@@ -34,6 +34,7 @@ import { detectTaxId } from "../detectors/tax-id.js";
 import { detectTrackingNumber } from "../detectors/tracking-number.js";
 import { detectUrl } from "../detectors/url.js";
 import { detectVin, detectVinAggressive } from "../detectors/vin.js";
+import { foldWidth } from "../internal/width.js";
 import type { PiiCategory } from "../types.js";
 import { fromLegacyDetector } from "./detector.js";
 import type { SpanDetector } from "./types.js";
@@ -46,21 +47,23 @@ let lastDigitText: string | undefined;
 let lastDigitResult = false;
 
 /**
- * `true` when the text contains an ASCII digit. Several detectors can only
- * match text with digits, so the answer for the most recent text is kept.
+ * `true` when the text contains an ASCII digit or a fullwidth one, which the
+ * detectors read as ASCII. Several detectors can only match text with digits,
+ * so the answer for the most recent text is kept.
  */
 function hasDigit(text: string): boolean {
   if (text !== lastDigitText) {
     lastDigitText = text;
-    lastDigitResult = /\d/.test(text);
+    lastDigitResult = /\d/.test(foldWidth(text));
   }
   return lastDigitResult;
 }
 
-const hasAt = (text: string): boolean => text.includes("@");
-const hasDot = (text: string): boolean => text.includes(".") && hasDigit(text);
-const hasColon = (text: string): boolean => text.includes(":");
-const hasScheme = (text: string): boolean => text.includes("://");
+// The prefilters read the text as the detectors do, with fullwidth forms folded.
+const hasAt = (text: string): boolean => foldWidth(text).includes("@");
+const hasDot = (text: string): boolean => foldWidth(text).includes(".") && hasDigit(text);
+const hasColon = (text: string): boolean => foldWidth(text).includes(":");
+const hasScheme = (text: string): boolean => foldWidth(text).includes("://");
 
 // ---------------------------------------------------------------------------
 // Standard detectors

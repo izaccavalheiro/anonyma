@@ -11,6 +11,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * US Federal court case number: e.g., 1:21-cv-00123, 21-cv-00123
@@ -39,6 +40,7 @@ const CASE_CONTEXT_RE =
  * @returns An array of {@link PiiMatch} objects with `category: "case-number"`.
  */
 export function detectCaseNumber(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

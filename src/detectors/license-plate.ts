@@ -12,6 +12,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keywords for license plates.
@@ -52,6 +53,7 @@ const US_LP_PATTERN = /\b[A-Z0-9]{2,8}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "license-plate"`.
  */
 export function detectLicensePlate(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

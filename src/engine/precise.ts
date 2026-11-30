@@ -11,9 +11,28 @@
  * ZIP+4 codes, file names and MAC addresses. Their patterns are compiled once.
  */
 
+import { foldWidth } from "../internal/width.js";
 import { ibanMod97, luhn } from "../validators.js";
 import { defineDetector } from "./detector.js";
 import type { EmitSpan, SpanDetector } from "./types.js";
+
+/**
+ * Define a detector of this module. Its prefilter and its scan read the text
+ * with fullwidth forms folded to ASCII, as the 1.x detectors do: the offsets
+ * are the same, and `alice＠example.com` is found like `alice@example.com`.
+ */
+function defineBuiltin(
+  detector: SpanDetector & { readonly prefilter: (text: string) => boolean },
+): SpanDetector {
+  const { prefilter, scan } = detector;
+  return defineDetector({
+    ...detector,
+    prefilter: (text) => prefilter(foldWidth(text)),
+    scan: (text, emit) => {
+      scan(foldWidth(text), emit);
+    },
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Email
@@ -124,7 +143,7 @@ function scanEmail(text: string, emit: EmitSpan): void {
  * // "Write to [REDACTED]"
  * ```
  */
-export const emailDetector: SpanDetector = defineDetector({
+export const emailDetector: SpanDetector = defineBuiltin({
   id: "email",
   category: "email",
   prefilter: (text) => text.includes("@"),
@@ -145,7 +164,7 @@ const OBFUSCATED_EMAIL_PATTERN =
  * createPipeline({ detectors: [emailDetector, obfuscatedEmailDetector], replace: { fallback: redactWith() } });
  * ```
  */
-export const obfuscatedEmailDetector: SpanDetector = defineDetector({
+export const obfuscatedEmailDetector: SpanDetector = defineBuiltin({
   id: "email/obfuscated",
   category: "email",
   prefilter: (text) => /\[at\]|\(at\)|\{at\}|@/i.test(text),
@@ -221,7 +240,7 @@ function scanSsn(text: string, emit: EmitSpan): void {
  * // "SSN [REDACTED], ZIP 10001-1234"
  * ```
  */
-export const ssnDetector: SpanDetector = defineDetector({
+export const ssnDetector: SpanDetector = defineBuiltin({
   id: "ssn",
   category: "ssn",
   prefilter: (text) => /\d{4}/.test(text),
@@ -241,7 +260,7 @@ const SSN_BARE_PATTERN = /(?<![\d.,])(\d{3})(\d{2})(\d{4})(?![\d.,]?\d)/g;
  * createPipeline({ detectors: [ssnDetector, bareSsnDetector], replace: { fallback: redactWith() } });
  * ```
  */
-export const bareSsnDetector: SpanDetector = defineDetector({
+export const bareSsnDetector: SpanDetector = defineBuiltin({
   id: "ssn/bare",
   category: "ssn",
   prefilter: (text) => /\d{9}/.test(text),
@@ -458,7 +477,7 @@ function scanIban(text: string, emit: EmitSpan): void {
  * // "IBAN: [REDACTED] BIC: GKCCBEBB"
  * ```
  */
-export const ibanDetector: SpanDetector = defineDetector({
+export const ibanDetector: SpanDetector = defineBuiltin({
   id: "iban",
   category: "iban",
   prefilter: (text) => /[A-Za-z]{2}\d{2}/.test(text),
@@ -558,7 +577,7 @@ function scanIpv4(text: string, emit: EmitSpan): void {
  * // "client [REDACTED], Chrome/124.0.0.0"
  * ```
  */
-export const ipv4Detector: SpanDetector = defineDetector({
+export const ipv4Detector: SpanDetector = defineBuiltin({
   id: "ipv4",
   category: "ipv4",
   prefilter: (text) => /\d\.\d/.test(text),
@@ -651,7 +670,7 @@ function scanIpv6(text: string, emit: EmitSpan): void {
  * // "from [REDACTED] at 12:30:45"
  * ```
  */
-export const ipv6Detector: SpanDetector = defineDetector({
+export const ipv6Detector: SpanDetector = defineBuiltin({
   id: "ipv6",
   category: "ipv6",
   prefilter: (text) => text.includes(":"),
@@ -859,7 +878,7 @@ function scanCard(text: string, emit: EmitSpan): void {
  * // "[REDACTED] 12/25, IMEI 490154203237518"
  * ```
  */
-export const creditCardDetector: SpanDetector = defineDetector({
+export const creditCardDetector: SpanDetector = defineBuiltin({
   id: "credit-card",
   category: "credit-card",
   prefilter: (text) => /\d{4}/.test(text),
@@ -880,7 +899,7 @@ const MASKED_CARD_PATTERN =
  * createPipeline({ detectors: [creditCardDetector, maskedCardDetector], replace: { fallback: redactWith() } });
  * ```
  */
-export const maskedCardDetector: SpanDetector = defineDetector({
+export const maskedCardDetector: SpanDetector = defineBuiltin({
   id: "credit-card/masked",
   category: "credit-card",
   prefilter: (text) => /[*Xx\u2022]{4}/.test(text),

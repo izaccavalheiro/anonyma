@@ -12,6 +12,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * UPS: 1Z + 16 alphanumeric chars (checksum via mod-7)
@@ -63,6 +64,7 @@ const TRACKING_CONTEXT_RE =
  * @returns An array of {@link PiiMatch} objects with `category: "tracking-number"`.
  */
 export function detectTrackingNumber(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

@@ -14,6 +14,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Bitcoin legacy address: 1 + 25-34 base58 chars
@@ -109,6 +110,7 @@ const CRYPTO_CONTEXT_RE =
  * @returns An array of {@link PiiMatch} objects with `category: "cryptocurrency"`.
  */
 export function detectCryptocurrency(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

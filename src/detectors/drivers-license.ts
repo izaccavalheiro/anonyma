@@ -13,6 +13,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keyword pattern for driver's licenses.
@@ -42,6 +43,7 @@ const GENERIC_DL_PATTERN = /\b[A-Z0-9]{5,15}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "drivers-license"`.
  */
 export function detectDriversLicense(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

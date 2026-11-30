@@ -16,6 +16,7 @@
 import type { PiiMatch } from "../types.js";
 import { cnpjChecksum } from "../validators.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Brazil CNPJ as written: XX.XXX.XXX/XXXX-XX. The first twelve characters may
@@ -76,6 +77,7 @@ const TAX_CONTEXT_RE =
  * @returns An array of {@link PiiMatch} objects with `category: "tax-id"`.
  */
 export function detectTaxId(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

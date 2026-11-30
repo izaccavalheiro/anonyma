@@ -14,6 +14,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Passport number patterns per country.
@@ -45,6 +46,7 @@ const PASSPORT_CONTEXT_RE = /\b(?:passport(?:\s+(?:number|no\.?|#))?)\s*:?\s*/gi
  * @returns An array of {@link PiiMatch} objects with `category: "passport"`.
  */
 export function detectPassport(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const contextPositions: number[] = [];
 

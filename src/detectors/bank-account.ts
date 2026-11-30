@@ -16,6 +16,7 @@
 import type { PiiMatch } from "../types.js";
 import { abaRoutingChecksum, pixPayloadChecksum } from "../validators.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keywords for bank account information.
@@ -117,6 +118,7 @@ const GENERIC_ACCOUNT_PATTERN = /\b\d{7,18}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "bank-account"`.
  */
 export function detectBankAccount(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

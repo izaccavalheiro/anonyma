@@ -4,6 +4,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches 13–19 digit sequences that may be separated by spaces or hyphens,
@@ -66,6 +67,7 @@ function luhn(digits: string): boolean {
  * ```
  */
 export function detectCreditCard(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(CARD_PATTERN.source, "g");
   let match: RegExpExecArray | null;
@@ -109,6 +111,7 @@ export function detectCreditCard(text: string): PiiMatch[] {
  * ```
  */
 export function detectCreditCardAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const standard = detectCreditCard(text);
   const standardRanges = standard.map((m) => [m.start, m.end] as [number, number]);
 

@@ -11,6 +11,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keywords for company registration.
@@ -50,6 +51,7 @@ const EU_CO_REG_PATTERN = /\b[A-Z]{2}[\s-]?[A-Z0-9]{5,12}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "company-registration"`.
  */
 export function detectCompanyRegistration(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

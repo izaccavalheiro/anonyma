@@ -5,6 +5,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches common phone number formats including:
@@ -80,6 +81,7 @@ const PHONE_SEVEN_DIGIT_PATTERN = /\b\d{3}[-.\s]\d{4}\b/g;
  * ```
  */
 export function detectPhone(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(PHONE_PATTERN.source, "g");
   let match: RegExpExecArray | null;
@@ -130,6 +132,7 @@ export function detectPhone(text: string): PiiMatch[] {
  * ```
  */
 export function detectPhoneAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const standard = detectPhone(text);
   const standardRanges = standard.map((m) => [m.start, m.end] as [number, number]);
 

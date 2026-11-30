@@ -46,6 +46,7 @@ import {
   verhoeff,
 } from "../validators.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 // ---------------------------------------------------------------------------
 // Individual country patterns
@@ -350,6 +351,7 @@ function scanNationalId(text: string, strict: boolean): PiiMatch[] {
  * @returns An array of {@link PiiMatch} objects with `category: "national-id"`.
  */
 export function detectNationalId(text: string): PiiMatch[] {
+  text = foldWidth(text);
   return scanNationalId(text, false);
 }
 
@@ -375,5 +377,6 @@ export function detectNationalId(text: string): PiiMatch[] {
  * ```
  */
 export function detectNationalIdStrict(text: string): PiiMatch[] {
+  text = foldWidth(text);
   return scanNationalId(text, true);
 }

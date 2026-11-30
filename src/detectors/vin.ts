@@ -11,6 +11,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { vinChecksum } from "../validators.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * VIN candidates: 17 chars from valid VIN alphabet (A-H, J-N, P, R-Z, 0-9).
@@ -25,6 +26,7 @@ const VIN_PATTERN = /\b[A-HJ-NPR-Z0-9]{17}\b/gi;
  * @returns An array of {@link PiiMatch} objects with `category: "vin"`.
  */
 export function detectVin(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const re = new RegExp(VIN_PATTERN.source, "gi");
   let m: RegExpExecArray | null;
@@ -55,6 +57,7 @@ export function detectVin(text: string): PiiMatch[] {
  * @returns An array of {@link PiiMatch} objects with `category: "vin"`.
  */
 export function detectVinAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const strict = detectVin(text);
   const strictRanges = new Set(strict.map((m) => `${String(m.start)}-${String(m.end)}`));
 

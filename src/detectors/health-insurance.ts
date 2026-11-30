@@ -12,6 +12,7 @@
 import type { PiiMatch } from "../types.js";
 import { nhsMod11 } from "../validators.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keywords for health insurance.
@@ -55,6 +56,7 @@ const GENERIC_MEMBER_ID = /\b[A-Z0-9]{8,14}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "health-insurance"`.
  */
 export function detectHealthInsurance(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

@@ -11,6 +11,7 @@
 import type { PiiMatch } from "../types.js";
 import { luhn, deaChecksum } from "../validators.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Context keywords for medical record numbers.
@@ -45,6 +46,7 @@ const MRN_PATTERN = /\b[A-Z0-9]{6,12}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "medical-record"`.
  */
 export function detectMedicalRecord(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

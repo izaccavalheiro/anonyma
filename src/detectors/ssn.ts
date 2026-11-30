@@ -4,6 +4,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches SSNs in the form AAA-BB-CCCC, AAA BB CCCC, or AAABBBCCCC.
@@ -39,6 +40,7 @@ const SSN_AGGRESSIVE_PATTERN = /\b(?!000|666|9\d{2})\d{3}(?!00)\d{2}(?!0{4})\d{4
  * ```
  */
 export function detectSsn(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(SSN_PATTERN.source, "g");
   let match: RegExpExecArray | null;
@@ -76,6 +78,7 @@ export function detectSsn(text: string): PiiMatch[] {
  * ```
  */
 export function detectSsnAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const standard = detectSsn(text);
   const standardRanges = standard.map((m) => [m.start, m.end] as [number, number]);
 

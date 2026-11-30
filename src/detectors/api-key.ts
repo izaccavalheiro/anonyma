@@ -22,6 +22,7 @@
 
 import type { PiiMatch } from "../types.js";
 import { labelBefore } from "../internal/labels.js";
+import { foldWidth } from "../internal/width.js";
 
 interface ApiKeyEntry {
   readonly pattern: RegExp;
@@ -148,6 +149,7 @@ const GENERIC_KEY_PATTERN = /\b[a-zA-Z0-9_.-]{20,80}\b/g;
  * @returns An array of {@link PiiMatch} objects with `category: "api-key"`.
  */
 export function detectApiKey(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const seen = new Set<string>();
 

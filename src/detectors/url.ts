@@ -4,6 +4,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 /**
  * Matches http and https URLs including those with paths, query strings,
@@ -36,6 +37,7 @@ const URL_PATTERN =
  * ```
  */
 export function detectUrl(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const matches: PiiMatch[] = [];
   const pattern = new RegExp(URL_PATTERN.source, "g");
   let match: RegExpExecArray | null;

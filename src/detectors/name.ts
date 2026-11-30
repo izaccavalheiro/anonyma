@@ -14,6 +14,7 @@
  */
 
 import type { PiiMatch } from "../types.js";
+import { foldWidth } from "../internal/width.js";
 
 // ---------------------------------------------------------------------------
 // Greeting-context pattern (original)
@@ -168,6 +169,7 @@ function deduplicateNameMatches(matches: PiiMatch[]): PiiMatch[] {
  * ```
  */
 export function detectName(text: string): PiiMatch[] {
+  text = foldWidth(text);
   const greetingMatches = extractNameMatches(text, NAME_GREETING_PATTERN, 0.75);
   const titleMatches = extractNameMatches(text, NAME_TITLE_PATTERN, 0.78);
   const contextMatches = extractNameMatches(text, NAME_CONTEXT_PATTERN, 0.7);
@@ -193,5 +195,6 @@ export function detectName(text: string): PiiMatch[] {
  * ```
  */
 export function detectNameAggressive(text: string): PiiMatch[] {
+  text = foldWidth(text);
   return deduplicateNameMatches(extractNameMatches(text, NAME_AGGRESSIVE_PATTERN, 0.65));
 }
