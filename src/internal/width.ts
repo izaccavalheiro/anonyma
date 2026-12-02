@@ -18,7 +18,10 @@ const FULLWIDTH = /[\u3000\uFF01-\uFF5E]/;
 /** Every character that {@link foldWidth} changes. */
 const FULLWIDTH_ALL = /[\u3000\uFF01-\uFF5E]/g;
 
-/** Distance from a fullwidth form to its ASCII character. */
+/**
+ * Distance from a fullwidth form to its ASCII character: U+FF01 − 0xFEE0 = U+0021 (`!`) and
+ * U+FF5E − 0xFEE0 = U+007E (`~`), so the block maps one to one onto printable ASCII.
+ */
 const FULLWIDTH_OFFSET = 0xfee0;
 
 let lastInput: string | undefined;
