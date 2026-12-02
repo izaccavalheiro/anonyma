@@ -1,5 +1,5 @@
 {
-  ".": 38,
+  ".": 38.5,
   "./schemas": 5,
   "./detectors": 16.5,
   "./validators": 3.5,
@@ -12,6 +12,6 @@
   "./ai": 53,
   "./mcp": 67,
   "./middleware": 46.5,
-  "./middleware/express": 47,
-  "./middleware/hono": 47
+  "./middleware/express": 47.5,
+  "./middleware/hono": 47.5
 }
