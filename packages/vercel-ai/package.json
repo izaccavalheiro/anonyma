@@ -58,7 +58,7 @@
     "anonyma": "^1.2.0"
   },
   "devDependencies": {
-    "ai": "^7.0.178",
+    "ai": "^7.0.182",
     "anonyma": "file:../.."
   },
   "engines": {
