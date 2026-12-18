@@ -19,7 +19,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund --include-workspace-root --work
 RUN npm run build && npm run build --workspace anonyma-sidecar
 
 # Runtime: Node.js and the two builds, nothing else (no shell, no package manager).
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:39b0407357c9fadf1a9708d22088f02de21f0e1e8a688474eea2d8701e7d5693
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121
 WORKDIR /app
 COPY --from=build /repo/packages/sidecar/package.json ./package.json
 COPY --from=build /repo/packages/sidecar/dist ./dist
